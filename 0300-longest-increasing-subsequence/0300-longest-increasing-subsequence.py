@@ -2,6 +2,7 @@ class Solution:
     def lengthOfLIS(self, nums: list[int]) -> int:
         
         res = [1] * len(nums)
+        maxLis = 1
 
         for i in range(len(nums)):
 
@@ -9,5 +10,7 @@ class Solution:
 
                 if nums[i] > nums[j]:
                     res[i] = max(res[i], res[j] + 1)
+            if maxLis < res[i]:
+                maxLis = res[i]
         
-        return max(res)
+        return maxLis
