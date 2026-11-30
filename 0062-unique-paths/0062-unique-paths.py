@@ -1,47 +1,25 @@
 class Solution:
     def uniquePaths(self, m: int, n: int) -> int:
-        
-        #Bottom up
-        dp =[[0] * n for _ in range(m)]
 
-        for i in range(m):
-            dp[i][0] = 1
+        cache = {}
         
-        for j in range(n):
-            dp[0][j] = 1
-        
-        for i in range(1, m):
-            for j in range(1, n):
+        def dfs(r, c):
 
-                dp[i][j] = dp[i-1][j] + dp[i][j-1]
-        
-        return dp[m-1][n-1]
-        
-        # return grid[m-1][n-1]
-
-        #Top down memoized
-        # cache = {}
-        # def dfs(row, col):
-
-        #     if row == m-1 and col == n-1:
-        #         return 1
+            if r == m-1 and c == n-1:
+                return 1
             
-        #     if (row, col) in cache:
-        #         return cache[(row, col)]
+            if (r, c) in cache:
+                return cache[(r, c)]
             
-        #     down = 0
-        #     right = 0
+            if r < 0 or r >= m or c < 0 or c >= n:
+                cache[(r, c)] = 0
+                return 0
+            
+            down = dfs(r+1, c)
+            right = dfs(r, c+1)
 
-        #     if row >= 0 and row+1 < m:
-        #         down = dfs(row+1, col)
-    
-            
-        #     if col >= 0 and col+1 < n:
-        #         right = dfs(row, col+1)
-            
-        #     cache[(row, col)] = down+right
-        
+            cache[(r, c)] = down + right
 
-        #     return cache[(row, col)]
-        
-        # return dfs(0, 0)
+            return cache[(r, c)]
+
+        return dfs(0, 0) 
