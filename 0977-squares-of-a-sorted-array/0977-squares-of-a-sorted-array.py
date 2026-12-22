@@ -1,24 +1,22 @@
 class Solution:
     def sortedSquares(self, nums: list[int]) -> list[int]:
         
-        l = 0
-        r = len(nums)-1
-        result = []
+        res = [0] * len(nums)
+        pos = len(nums) - 1
 
+        l, r = 0, len(nums) - 1
 
-        while l<r:
+        while l <= r:
 
-            if nums[l]**2 > nums[r]**2:
-                result.append(nums[l]**2)
-                l+=1
+            if abs(nums[l]) > abs(nums[r]):
+                res[pos] = nums[l] ** 2
+                l +=1
             
             else:
-                result.append(nums[r]**2)
-                r-=1
+                res[pos] = nums[r] ** 2
+                r -=1
+            
+            pos -=1
         
-        result.append(nums[l]**2)
-
-        result.reverse()
-
-        return result
-        
+        return res
+            
