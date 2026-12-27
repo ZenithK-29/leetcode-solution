@@ -4,36 +4,20 @@ class Solution:
         Do not return anything, modify nums in-place instead.
         """
         
-        #2pointer approach
+        start, mid, end = 0, 0 , len(nums) - 1
 
-        l,r,i = 0, len(nums)-1, 0
+        while mid <= end:
 
-        while i<=r:
-
-            num = nums[i]
+            if nums[mid] == 2:
+                nums[mid], nums[end] = nums[end], nums[mid]
+                # mid +=1
+                end -=1
             
-            if num == 0:
-                nums[l], nums[i] = nums[i], nums[l]
-                l+=1
-                i+=1
+            elif nums[mid] == 0:
+                nums[mid], nums[start] = nums[start], nums[mid]
+                mid +=1
+                start +=1
             
-            elif num == 2:
-                nums[r], nums[i] = nums[i], nums[r]
-                r-=1
-
             else:
-                i+=1
-
-        #Corny method
-        # counts = [0, 0, 0]
-
-        # for count in nums:
-        #     counts[count] +=1
+                mid +=1
         
-        # R, W, B = counts
-
-        # nums[:R] = [0]*R
-        # nums[R:R+W] = [1]*W
-        # nums[R+W:] = [2]*B
-
-    
